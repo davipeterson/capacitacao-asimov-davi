@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "staticDistDir": "./semana-02-html-css",
+      "staticDistDir": "./semana-03-typescript/dist",
       "numberOfRuns": 3
     },
     "assert": {

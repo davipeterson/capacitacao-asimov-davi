@@ -22,6 +22,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: semana-03-typescript/package-lock.json
+      - name: Compilar a semana 03 e publicar so o build
+        working-directory: semana-03-typescript
+        run: |
+          npm ci
+          npm run build
+          find . -mindepth 1 -maxdepth 1 ! -name dist -exec rm -rf {} +
+          mv dist/* . && rmdir dist
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
