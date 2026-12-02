@@ -34,8 +34,8 @@
   --destaque-texto: #c084fc;
   --perigo: #f87171;
   --alerta: #fbbf24;
-  --fonte-titulo: Anton, Impact, sans-serif;
-  --fonte-texto: Geist, system-ui, sans-serif;
+  --fonte-titulo: 'Anton', 'Impact', sans-serif;
+  --fonte-texto: 'Geist', system-ui, sans-serif;
   --fonte-mono: 'Geist Mono', ui-monospace, monospace;
   --espaco: 1rem;
 
@@ -209,7 +209,7 @@ select {
   border-color: var(--perigo);
 }
 
-.nova .botao--principal {
+.nova__enviar {
   grid-column: 1 / -1;
   justify-self: start;
 }
@@ -235,13 +235,13 @@ select {
   cursor: pointer;
 }
 
-.botao:hover:not(:disabled) {
-  border-color: var(--destaque-texto);
-}
-
 .botao:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.botao:hover:not(:disabled) {
+  border-color: var(--destaque-texto);
 }
 
 .botao--principal {
