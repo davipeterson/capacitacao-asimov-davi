@@ -6,11 +6,11 @@ function ehObjeto(valor: unknown): valor is Record<string, unknown> {
   return typeof valor === 'object' && valor !== null && !Array.isArray(valor);
 }
 
-function ehStatus(valor: unknown): valor is Status {
+export function ehStatus(valor: unknown): valor is Status {
   return Object.values<unknown>(Status).includes(valor);
 }
 
-function ehPrioridade(valor: unknown): valor is Prioridade {
+export function ehPrioridade(valor: unknown): valor is Prioridade {
   return typeof valor === 'number' && Object.values<unknown>(Prioridade).includes(valor);
 }
 
