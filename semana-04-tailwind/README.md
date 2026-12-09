@@ -6,6 +6,8 @@ Reconstruí o portfólio da semana 2 com Tailwind CSS v4 e documentei um design 
 
 **Design system:** https://davipeterson.github.io/capacitacao-asimov-davi/semana-04-tailwind/design-system.html
 
+**Protótipo no Figma:** https://www.figma.com/design/bY9xZrRv4D8hDl4vlPZcf1
+
 ![Portfólio v2 no tema escuro](./docs/preview.webp)
 
 ## O que foi feito
@@ -37,6 +39,7 @@ Reconstruí o portfólio da semana 2 com Tailwind CSS v4 e documentei um design 
 
 - **Modo escuro com `dark:`:** o escuro é o padrão, e o botão de sol e lua troca para o claro. Liguei o `dark:` ao atributo `data-tema` do `<html>` com `@custom-variant`, para seguir o botão e não a preferência do sistema. Os pares de cor (`texto-suave`, `superficie-fundo`, `borda-linha` etc.) são `@utility` com o tom claro e o `dark:` juntos.
 - **Foco e hover acessíveis:** foco visível em roxo nos dois temas, hover em links, botões, cards e campos, e erro do formulário ligado ao campo por `aria-invalid` e `aria-describedby`.
+- **Protótipo no Figma comparado ao resultado:** veja [Figma](#figma).
 
 ### Extras
 
@@ -125,6 +128,22 @@ semana-04-tailwind
 | Script de tema no `<head>`              | Aplica o tema salvo antes da primeira pintura.                                                                         |
 | Preload das fontes                      | Corrigiu o layout shift do título no design system (CLS de 0,29 para 0).                                               |
 | html-validate no formato do Prettier    | O Prettier precisa formatar o HTML para ordenar as classes, então ajustei `void-style` e `doctype-style` no validador. |
+
+## Figma
+
+Antes de reconstruir, importei a v1 publicada para o Figma com o plugin html.to.design, em 1440 e 390 px e nos dois temas. Esse arquivo serviu de protótipo para a v2.
+
+**Arquivo:** https://www.figma.com/design/bY9xZrRv4D8hDl4vlPZcf1
+
+![Protótipo da v1 no Figma ao lado da v2 em Tailwind](./docs/figma-comparacao.webp)
+
+| Ponto                                  | Protótipo (v1)            | v2 em Tailwind                                                                                                                 |
+| -------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Hero, tecnologias, sobre e habilidades | referência                | mesmo layout, tipografia e cores                                                                                               |
+| Projetos                               | linhas com borda embaixo  | `.card` com borda completa e status em `.badge`                                                                                |
+| Contato                                | link "Diga oi" e contatos | formulário com nome, e-mail e mensagem                                                                                         |
+| Navegação e rodapé                     | sem design system         | link para a página do design system                                                                                            |
+| Links de texto                         | sublinhados               | na primeira versão ficaram sem sublinhado, porque o Preflight do Tailwind remove. Vi na comparação e corrigi no `@layer base`. |
 
 ## Fluxo de trabalho
 

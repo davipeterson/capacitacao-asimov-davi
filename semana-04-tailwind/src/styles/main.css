@@ -74,6 +74,11 @@
     @apply superficie-fundo font-sans text-base/relaxed texto-principal;
   }
 
+  /* O Preflight remove o sublinhado dos links */
+  a {
+    @apply underline underline-offset-[0.25em];
+  }
+
   :focus-visible {
     @apply outline-2 outline-offset-3 outline-roxo-800 dark:outline-roxo-300;
   }
