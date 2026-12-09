@@ -83,3 +83,21 @@
     @apply outline-2 outline-offset-3 outline-roxo-800 dark:outline-roxo-300;
   }
 }
+
+@layer components {
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 border px-5 font-mono text-sm transition-colors;
+  }
+
+  .btn-primario {
+    @apply border-roxo-700 bg-roxo-700 text-branco hover:border-roxo-800 hover:bg-roxo-800;
+  }
+
+  .btn-contorno {
+    @apply borda-linha texto-principal hover:border-current;
+  }
+
+  .btn-icone {
+    @apply grid size-10 place-items-center border borda-linha transition-colors hover:border-current;
+  }
+}
