@@ -74,17 +74,24 @@
     @apply superficie-fundo font-sans text-base/relaxed texto-principal;
   }
 
-  /* O Preflight remove o sublinhado dos links */
-  a {
-    @apply underline underline-offset-[0.25em];
-  }
-
   :focus-visible {
     @apply outline-2 outline-offset-3 outline-roxo-800 dark:outline-roxo-300;
   }
 }
 
 @layer components {
+  .titulo-display {
+    @apply font-display font-normal tracking-[-0.01em] uppercase;
+  }
+
+  .secao {
+    @apply grid gap-6 border-b borda-linha px-pagina py-secao md:grid-cols-[1fr_3fr] md:gap-10;
+  }
+
+  .secao-titulo {
+    @apply font-mono text-sm font-normal texto-suave before:texto-destaque before:content-['~/'] md:sticky md:top-24 md:self-start;
+  }
+
   .btn {
     @apply inline-flex h-11 items-center justify-center gap-2 border px-5 font-mono text-sm transition-colors;
   }
@@ -101,14 +108,6 @@
     @apply grid size-10 place-items-center border borda-linha transition-colors hover:border-current;
   }
 
-  .badge {
-    @apply inline-flex items-center gap-2 border borda-linha px-2.5 py-1 font-mono text-xs texto-suave;
-  }
-
-  .badge-ativo {
-    @apply texto-principal before:size-2 before:bg-roxo-700 before:content-[''];
-  }
-
   .card {
     @apply border borda-linha p-6 transition-colors hover:superficie-elevada;
   }
@@ -119,5 +118,13 @@
 
   .rotulo {
     @apply mb-2 block font-mono text-sm texto-suave;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-2 border borda-linha px-2.5 py-1 font-mono text-xs texto-suave;
+  }
+
+  .badge-ativo {
+    @apply texto-principal before:size-2 before:bg-roxo-700 before:content-[''];
   }
 }
