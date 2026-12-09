@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design system | Davi Peterson</title>
+    <meta
+      name="description"
+      content="Design system do portfólio de Davi Peterson: cores, tipografia, espaçamentos e componentes em Tailwind CSS."
+    />
+    <meta name="theme-color" content="#0f0f10" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./src/assets/fonts/anton-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./src/assets/fonts/geist-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      try {
+        if (localStorage.getItem('tema') === 'claro')
+          document.documentElement.dataset.tema = 'claro';
+      } catch {}
+    </script>
+    <script type="module" src="/src/design-system.ts"></script>
+  </head>
+  <body>
+    <a
+      class="absolute -top-25 left-pagina z-100 bg-roxo-700 px-4 py-3 font-mono text-sm text-branco focus:top-4"
+      href="#conteudo"
+      >Pular para o conteúdo</a
+    >
+
+    <header
+      class="fixed inset-x-0 top-0 z-20 flex h-topo items-center justify-between gap-6 bg-papel-200/80 px-pagina backdrop-blur-sm dark:bg-carvao-950/80"
+    >
+      <a href="index.html" class="font-mono text-sm no-underline"
+        ><span class="texto-destaque">davi</span>@peterson</a
+      >
+
+      <nav
+        class="absolute inset-x-0 top-topo hidden border-b borda-linha superficie-fundo px-pagina py-6 data-aberto:block md:static md:block md:border-0 md:bg-transparent md:p-0 dark:md:bg-transparent"
+        id="menu"
+        aria-label="Navegação principal"
+      >
+        <ul class="flex flex-col gap-4 font-mono *:texto-suave md:flex-row md:gap-7 md:text-sm">
+          <li>
+            <a class="no-underline transition-colors hover:texto-principal" href="index.html#sobre"
+              >sobre</a
+            >
+          </li>
+          <li>
+            <a
+              class="no-underline transition-colors hover:texto-principal"
+              href="index.html#habilidades"
+              >habilidades</a
+            >
+          </li>
+          <li>
+            <a
+              class="no-underline transition-colors hover:texto-principal"
+              href="index.html#projetos"
+              >projetos</a
+            >
+          </li>
+          <li>
+            <a
+              class="no-underline transition-colors hover:texto-principal"
+              href="index.html#contato"
+              >contato</a
+            >
+          </li>
+          <li>
+            <a
+              class="no-underline transition-colors hover:texto-principal"
+              href="design-system.html"
+              aria-current="page"
+              >design system</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="flex gap-2">
+        <button class="btn-icone" id="tema" type="button" aria-label="Mudar para o tema claro">
+          <svg
+            class="hidden size-4.5 fill-none stroke-current stroke-2 dark:block"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+            />
+          </svg>
+          <svg
+            class="size-4.5 fill-none stroke-current stroke-2 dark:hidden"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+          </svg>
+        </button>
+        <button
+          class="btn-icone md:hidden"
+          id="abrir-menu"
+          type="button"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+        >
+          <svg
+            class="size-4.5 fill-none stroke-current stroke-2"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <div class="border-b borda-linha px-pagina pt-40 pb-secao">
+        <p class="mb-4 font-mono text-sm texto-destaque">~/design-system</p>
+        <h1 class="titulo-display text-contato">Design system</h1>
+        <p class="mt-8 max-w-[34ch] text-lead font-medium tracking-[-0.02em]">
+          As peças do portfólio v2, documentadas para eu reaproveitar no Gerenciador de Tarefas.
+        </p>
+        <p class="mt-6 max-w-[60ch] texto-suave">
+          Os tokens moram em <code class="font-mono texto-principal">src/styles/tokens.css</code>,
+          num bloco <code class="font-mono texto-principal">@theme</code> do Tailwind v4. Os
+          componentes ficam em <code class="font-mono texto-principal">src/styles/main.css</code>.
+          Troque o tema no botão de sol e lua para ver tudo nos dois modos.
+        </p>
+      </div>
+
+      <section class="secao" id="cores" aria-labelledby="titulo-cores">
+        <h2 class="secao-titulo" id="titulo-cores">cores</h2>
+        <div>
+          <p class="mb-10 max-w-[60ch] texto-suave">
+            A paleta padrão do Tailwind está desligada (<code class="font-mono texto-principal"
+              >--color-*: initial</code
+            >): só existem as cores abaixo.
+          </p>
+          <h3 class="mb-4 font-mono text-sm texto-suave">tema escuro</h3>
+          <ul
+            class="mb-10 grid grid-cols-2 gap-4 font-mono text-detalhe sm:grid-cols-4 lg:grid-cols-7"
+          >
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-carvao-950 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">carvao-950</span><span class="texto-suave">#0f0f10</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-carvao-900 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">carvao-900</span><span class="texto-suave">#18181a</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-carvao-800 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">carvao-800</span><span class="texto-suave">#2b2b2e</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-areia-100 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">areia-100</span><span class="texto-suave">#ecebe8</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-cinza-500 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">cinza-500</span><span class="texto-suave">#8f8e8b</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-roxo-300 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">roxo-300</span><span class="texto-suave">#b98ae6</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-vermelho-400 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">vermelho-400</span><span class="texto-suave">#f87171</span>
+            </li>
+          </ul>
+          <h3 class="mb-4 font-mono text-sm texto-suave">tema claro</h3>
+          <ul
+            class="mb-10 grid grid-cols-2 gap-4 font-mono text-detalhe sm:grid-cols-4 lg:grid-cols-7"
+          >
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-papel-200 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">papel-200</span><span class="texto-suave">#e9e8e5</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-papel-300 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">papel-300</span><span class="texto-suave">#dfdedb</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-papel-400 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">papel-400</span><span class="texto-suave">#c4c3bf</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-tinta-950 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">tinta-950</span><span class="texto-suave">#141415</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-tinta-600 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">tinta-600</span><span class="texto-suave">#5d5c59</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-roxo-800 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">roxo-800</span><span class="texto-suave">#6b1fae</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-vermelho-700 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">vermelho-700</span><span class="texto-suave">#b91c1c</span>
+            </li>
+          </ul>
+          <h3 class="mb-4 font-mono text-sm texto-suave">destaque</h3>
+          <ul
+            class="mb-10 grid grid-cols-2 gap-4 font-mono text-detalhe sm:grid-cols-4 lg:grid-cols-7"
+          >
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-roxo-700 dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">roxo-700</span><span class="texto-suave">#7e22ce</span>
+            </li>
+            <li>
+              <span
+                class="block h-16 border border-papel-400 bg-branco dark:border-carvao-800"
+              ></span
+              ><span class="mt-2 block">branco</span><span class="texto-suave">#fff</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="secao" id="contraste" aria-labelledby="titulo-contraste">
+        <h2 class="secao-titulo" id="titulo-contraste">contraste</h2>
+        <div>
+          <p class="mb-10 max-w-[60ch] texto-suave">
+            Cada combinação de texto e fundo usada no site, medida agora pelo seu navegador com a
+            fórmula da WCAG 2.2. O mínimo para texto é 4,5:1 (AA). Os mesmos pares são conferidos
+            por um teste no CI, que reprova o build se algum cair abaixo disso.
+          </p>
+          <div class="grid gap-10 lg:grid-cols-2">
+            <div>
+              <h3 class="mb-4 font-mono text-sm texto-suave">tema escuro</h3>
+              <ul class="border-t borda-linha" data-pares="escuro"></ul>
+            </div>
+            <div>
+              <h3 class="mb-4 font-mono text-sm texto-suave">tema claro</h3>
+              <ul class="border-t borda-linha" data-pares="claro"></ul>
+            </div>
+          </div>
+          <template id="modelo-par">
+            <li
+              class="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 border-b borda-linha py-3"
+              data-par
+            >
+              <span
+                class="titulo-display row-span-2 grid size-12 place-items-center text-2xl"
+                data-amostra
+                aria-hidden="true"
+                >Aa</span
+              >
+              <span class="font-mono text-detalhe texto-suave" data-nome></span>
+              <span class="badge row-span-2" data-nivel></span>
+              <span class="font-mono text-sm" data-razao></span>
+            </li>
+          </template>
+        </div>
+      </section>
+
+      <section class="secao" id="tipografia" aria-labelledby="titulo-tipografia">
+        <h2 class="secao-titulo" id="titulo-tipografia">tipografia</h2>
+        <dl
+          class="border-t borda-linha *:grid *:gap-3 *:border-b *:borda-linha *:py-8 md:*:grid-cols-[1fr_3fr] md:*:items-baseline"
+        >
+          <div>
+            <dt class="font-mono text-detalhe texto-suave">
+              Anton, text-titulo<br />títulos, sempre em caixa alta
+            </dt>
+            <dd class="titulo-display text-titulo">Alphaville WMS</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-detalhe texto-suave">
+              Geist 500, text-lead<br />frases de abertura
+            </dt>
+            <dd class="max-w-[30ch] text-lead font-medium tracking-[-0.02em]">
+              Resolver os problemas ficou mais divertido que jogar.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-mono text-detalhe texto-suave">
+              Geist 400, text-base<br />texto corrido, 1,125rem
+            </dt>
+            <dd class="max-w-[56ch]">
+              Java é a linguagem em que mais me sinto em casa. Com Spring Boot e NestJS monto APIs
+              com autenticação, banco de dados e documentação.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-mono text-detalhe texto-suave">
+              Geist Mono, text-sm e text-detalhe<br />rótulos, navegação e metadados
+            </dt>
+            <dd class="font-mono text-sm">
+              ~/projetos <span class="texto-suave">java, spring boot, postgresql</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="secao" id="espacamento" aria-labelledby="titulo-espacamento">
+        <h2 class="secao-titulo" id="titulo-espacamento">espaçamento</h2>
+        <div>
+          <p class="mb-10 max-w-[60ch] texto-suave">
+            Três tokens de layout, todos fluidos com
+            <code class="font-mono texto-principal">clamp()</code>, viram utilitárias como
+            <code class="font-mono texto-principal">px-pagina</code>,
+            <code class="font-mono texto-principal">py-secao</code> e
+            <code class="font-mono texto-principal">h-topo</code>. O resto usa a escala padrão de
+            0,25rem.
+          </p>
+          <ul class="space-y-6 font-mono text-detalhe">
+            <li>
+              <span class="block h-3 w-pagina bg-roxo-700"></span
+              ><span class="mt-2 block">pagina: clamp(1.25rem, 4vw, 3.5rem), margem lateral</span>
+            </li>
+            <li>
+              <span class="block h-3 w-topo bg-roxo-700"></span
+              ><span class="mt-2 block">topo: 4.5rem, altura do cabeçalho fixo</span>
+            </li>
+            <li>
+              <span class="block h-3 w-secao bg-roxo-700"></span
+              ><span class="mt-2 block"
+                >secao: clamp(5rem, 10vw, 7.5rem), respiro entre seções</span
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="secao" id="componentes" aria-labelledby="titulo-componentes">
+        <h2 class="secao-titulo" id="titulo-componentes">componentes</h2>
+        <div
+          class="border-t borda-linha *:grid *:gap-5 *:border-b *:borda-linha *:py-8 md:*:grid-cols-[1fr_3fr]"
+        >
+          <div>
+            <h3 class="font-mono text-detalhe texto-suave">
+              botão<br />.btn .btn-primario<br />.btn .btn-contorno<br />.btn-icone
+            </h3>
+            <div class="flex flex-wrap items-center gap-4">
+              <button class="btn btn-primario" type="button">enviar mensagem</button>
+              <button class="btn btn-contorno" type="button">ver projeto</button>
+              <button class="btn-icone" type="button" aria-label="Exemplo de botão de ícone">
+                <svg
+                  class="size-4.5 fill-none stroke-current stroke-2"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-mono text-detalhe texto-suave">card<br />.card</h3>
+            <article class="card max-w-xl">
+              <h4 class="titulo-display text-titulo">AsiApp</h4>
+              <p class="mt-3 texto-suave">
+                Borda de 1px, sem cantos arredondados e sem sombra. O fundo sobe um tom no hover.
+              </p>
+            </article>
+          </div>
+          <div>
+            <h3 class="font-mono text-detalhe texto-suave">input<br />.rotulo .campo</h3>
+            <div class="grid max-w-xl gap-5 sm:grid-cols-2">
+              <div>
+                <label class="rotulo" for="exemplo-nome">nome</label>
+                <input class="campo" id="exemplo-nome" type="text" placeholder="Seu nome" />
+              </div>
+              <div>
+                <label class="rotulo" for="exemplo-email">e-mail, inválido</label>
+                <input
+                  class="campo peer"
+                  id="exemplo-email"
+                  type="email"
+                  value="davi@"
+                  aria-invalid="true"
+                  aria-describedby="exemplo-erro"
+                />
+                <p
+                  class="mt-2 hidden font-mono text-detalhe text-vermelho-700 peer-aria-invalid:block dark:text-vermelho-400"
+                  id="exemplo-erro"
+                >
+                  Preciso de um e-mail válido para responder.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-mono text-detalhe texto-suave">
+              badge<br />.badge<br />.badge .badge-ativo
+            </h3>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="badge">em desenvolvimento</span>
+              <span class="badge badge-ativo">em produção</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="flex flex-wrap justify-between gap-4 px-pagina py-7 font-mono text-detalhe texto-suave"
+    >
+      <p>davi peterson, <time datetime="2026">2026</time></p>
+      <p><a href="index.html">voltar ao portfólio</a></p>
+    </footer>
+  </body>
+</html>

@@ -38,17 +38,43 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  lighthouse:
-    name: Lighthouse (meta 90+)
+  tailwind:
+    name: Tailwind (tipos, lint, testes e build)
     runs-on: ubuntu-latest
-    needs: [lint, typescript]
+    defaults:
+      run:
+        working-directory: semana-04-tailwind
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: semana-03-typescript/package-lock.json
-      - run: npm ci && npm run build
-        working-directory: semana-03-typescript
+          cache-dependency-path: semana-04-tailwind/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+
+  lighthouse:
+    name: Lighthouse (meta 90+)
+    runs-on: ubuntu-latest
+    needs: [lint, typescript, tailwind]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            semana-03-typescript/package-lock.json
+            semana-04-tailwind/package-lock.json
+      - name: Compilar as semanas com build e juntar em _site
+        run: |
+          for semana in semana-03-typescript semana-04-tailwind; do
+            (cd "$semana" && npm ci && npm run build)
+            mkdir -p _site && cp -r "$semana/dist" "_site/$semana"
+          done
       - run: npx @lhci/cli@0.14 autorun
