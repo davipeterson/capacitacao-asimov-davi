@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
+/* dark: segue o data-tema do <html> */
+@custom-variant dark (&:where([data-tema='escuro'], [data-tema='escuro'] *));
+
 @font-face {
   font-family: Anton;
   src: url('../assets/fonts/anton-400.woff2') format('woff2');
@@ -36,8 +39,47 @@
   font-display: swap;
 }
 
+/* Pares de cor: tom do tema claro e do escuro */
+
+@utility superficie-fundo {
+  @apply bg-papel-200 dark:bg-carvao-950;
+}
+
+@utility superficie-elevada {
+  @apply bg-papel-300 dark:bg-carvao-900;
+}
+
+@utility texto-principal {
+  @apply text-tinta-950 dark:text-areia-100;
+}
+
+@utility texto-suave {
+  @apply text-tinta-600 dark:text-cinza-500;
+}
+
+@utility texto-destaque {
+  @apply text-roxo-800 dark:text-roxo-300;
+}
+
+@utility borda-linha {
+  @apply border-papel-400 dark:border-carvao-800;
+}
+
 @layer base {
+  html {
+    @apply scroll-pt-topo motion-safe:scroll-smooth;
+  }
+
   body {
-    @apply bg-carvao-950 font-sans text-base/relaxed text-areia-100;
+    @apply superficie-fundo font-sans text-base/relaxed texto-principal;
+  }
+
+  /* O Preflight remove o sublinhado dos links */
+  a {
+    @apply underline underline-offset-[0.25em];
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-roxo-800 dark:outline-roxo-300;
   }
 }

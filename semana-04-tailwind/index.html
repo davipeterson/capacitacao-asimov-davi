@@ -10,9 +10,36 @@
     />
     <meta name="theme-color" content="#0f0f10" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        if (localStorage.getItem('tema') === 'claro')
+          document.documentElement.dataset.tema = 'claro';
+      } catch {}
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
+    <header class="fixed inset-x-0 top-0 flex h-topo items-center justify-end px-pagina">
+      <button class="btn-icone" id="tema" type="button" aria-label="Mudar para o tema claro">
+        <svg
+          class="hidden size-4.5 fill-none stroke-current stroke-2 dark:block"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+          />
+        </svg>
+        <svg
+          class="size-4.5 fill-none stroke-current stroke-2 dark:hidden"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+        </svg>
+      </button>
+    </header>
     <main class="grid min-h-svh place-items-center px-pagina">
       <h1 class="font-display text-hero uppercase">Davi Peterson</h1>
     </main>
