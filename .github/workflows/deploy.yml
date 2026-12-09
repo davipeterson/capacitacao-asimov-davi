@@ -26,14 +26,20 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: semana-03-typescript/package-lock.json
-      - name: Compilar a semana 03 e publicar so o build
-        working-directory: semana-03-typescript
+          cache-dependency-path: |
+            semana-03-typescript/package-lock.json
+            semana-04-tailwind/package-lock.json
+      - name: Compilar as semanas com build e publicar so o build de cada uma
         run: |
-          npm ci
-          npm run build
-          find . -mindepth 1 -maxdepth 1 ! -name dist -exec rm -rf {} +
-          mv dist/* . && rmdir dist
+          for semana in semana-03-typescript semana-04-tailwind; do
+            (
+              cd "$semana"
+              npm ci
+              npm run build
+              find . -mindepth 1 -maxdepth 1 ! -name dist -exec rm -rf {} +
+              mv dist/* . && rmdir dist
+            )
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
