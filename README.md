@@ -9,7 +9,7 @@
 | 01     | Git e GitHub  | [semana-01-git](./semana-01-git)               | Entregue |
 | 02     | HTML e CSS    | [semana-02-html-css](./semana-02-html-css)     | Entregue |
 | 03     | TypeScript    | [semana-03-typescript](./semana-03-typescript) | Entregue |
-| 04     | Tailwind CSS  | semana-04-tailwind                             | Em breve |
+| 04     | Tailwind CSS  | [semana-04-tailwind](./semana-04-tailwind)     | Entregue |
 | 05     | Angular Pt.1  | repositório próprio                            | Em breve |
 | 06     | Angular Pt.2  | repositório próprio                            | Em breve |
 | 07     | Firebase      | repositório próprio                            | Em breve |
