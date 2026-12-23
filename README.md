@@ -11,7 +11,7 @@
 | 03     | TypeScript    | [semana-03-typescript](./semana-03-typescript)                                       | Entregue |
 | 04     | Tailwind CSS  | [semana-04-tailwind](./semana-04-tailwind)                                           | Entregue |
 | 05     | Angular Pt.1  | [gerenciador-tarefas-davi](https://github.com/davipeterson/gerenciador-tarefas-davi) | Entregue |
-| 06     | Angular Pt.2  | repositório próprio                                                                  | Em breve |
+| 06     | Angular Pt.2  | [gerenciador-tarefas-davi](https://github.com/davipeterson/gerenciador-tarefas-davi) | Entregue |
 | 07     | Firebase      | repositório próprio                                                                  | Em breve |
 | 08     | MongoDB Pt.1  | semana-08-mongodb                                                                    | Em breve |
 | 09     | MongoDB Pt.2  | repositório próprio                                                                  | Em breve |
